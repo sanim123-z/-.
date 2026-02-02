@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فتح موقع الصندقة </title>
+    <!-- خط المراعي ليعطي طابعاً عصرياً مشابهاً لدولينجو -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* الألوان الرئيسية مستوحاة من التصاميم المرحة */
+            --primary-green: #58CC02;
+            --primary-green-shadow: #46A302;
+            --text-color: #4b4b4b;
+            --border-color: #e5e5e5;
+            --bg-color: #ffffff;
+            
+            /* ألوان الأيقونات */
+            --blue-icon: #1CB0F6;
+            --orange-icon: #FF9600;
+            --red-icon: #FF4B4B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Almarai', sans-serif;
+        }
+
+        body {
+            background-color: #f7f7f7;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px; /* لتقييد العرض ليناسب شكل الجوال */
+            background-color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            /* ظل خفيف للصفحة بأكملها */
+            box-shadow: 0 0 20px rgba(0,0,0,0.05); 
+        }
+
+        /* --- القسم 1: العنوان والزر --- */
+        .hero-section {
+            text-align: center;
+            padding: 30px 0 10px 0;
+        }
+
+        .logo-placeholder {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #3c3c3c;
+            line-height: 1.3;
+        }
+
+        .start-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-green);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 16px;
+            /* الظل السفلي ليعطي إحساس الزر المضغوط */
+            box-shadow: 0 4px 0 var(--primary-green-shadow); 
+            transition: all 0.1s ease;
+            text-align: center;
+        }
+
+        .start-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--primary-green-shadow);
+        }
+
+        /* --- القسم 2: الميزات (Card Stack) --- */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0; /* إلصاق الكروت ببعضها أو ترك مسافة صغيرة جداً */
+        }
+
+        /* الكروت المتلاصقة بستايل مشابه لقائمة المهام */
+        .feature-card {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            background: white;
+            position: relative;
+        }
+
+        /* جعل الكارد الأول دائري من الأعلى */
+        .feature-card:first-child {
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            border-bottom: none; /* إزالة الحدود السفلية للالتصاق */
+        }
+
+        /* جعل الكارد الأوسط بلا دوران ومفتوح الحدود */
+        .feature-card:nth-child(2) {
+            border-radius: 0;
+            border-bottom: none;
+        }
+
+        /* جعل الكارد الأخير دائري من الأسفل */
+        .feature-card:last-child {
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            border-bottom: 2px solid var(--border-color); /* إعادة الحدود السفلية */
+        }
+
+        .icon-box {
+            min-width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 15px;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.1); 
+        }
+
+        .icon-box.blue { background-color: var(--blue-icon); }
+        .icon-box.orange { background-color: var(--orange-icon); }
+        .icon-box.red { background-color: var(--red-icon); }
+
+        .text-content h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: #3c3c3c;
+        }
+
+        .text-content p {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* --- القسم 3: الفيديو --- */
+        .video-wrapper {
+            margin-top: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden; /* لمنع خروج الفيديو عن الحواف الدائرية */
+            background-color: #000;
+        }
+        
+        /* الحاوية الداخلية للفيديو تعتمد على كودك المرسل */
+        .custom-video-embed {
+            width: 100%;
+            /* لا نحتاج تحديد ارتفاع هنا لأن كودك يحدده بالنسب المئوية */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- الهيدر والزر -->
+        <header class="hero-section">
+            <div class="logo-placeholder">
+                <!-- أيقونة تعبر عن الشبكة أو الروابط -->
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            
+            <h1 class="hero-title">  مرحبا بك <br> هل انت مستعد </h1>
+            
+            <!-- زر الدخول المربوط بالموقع المطلوب -->
+            <a href="https://sanim123-z.github.io/-/" class="start-btn">
+                افتح الآن
+            </a>
+        </header>
+
+        <!-- قائمة المميزات -->
+        <div class="features-list">
+            
+            <!-- الميزة الأولى -->
+            <div class="feature-card">
+                <div class="icon-box blue">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div class="text-content">
+                    <h3>المطور</h3>
+                    <p>تم تطوير التطبيق من قبل sanim.</p>
+                </div>
+            </div>
+
+            <!-- الميزة الثانية -->
+            <div class="feature-card">
+                <div class="icon-box orange">
+                    <i class="fa-regular fa-star"></i>
+                </div>
+                <div class="text-content">
+                    <h3>تحليل ذكي</h3>
+                    <p>اعتمد على الذكاء الاصطناعي لانشاء الصندقة.</p>
+                </div>
+            </div>
+
+            <!-- الميزة الثالثة -->
+            <div class="feature-card">
+                <div class="icon-box red">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <div class="text-content">
+                    <h3>خدمة مجانية بالكامل</h3>
+                    <p>استمتع بكل المزايا دون أي تكاليف أو اشتراكات مخفية.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- حاوية الفيديو -->
+        <div class="video-wrapper">
+            <!-- تم لصق الكود الخاص بالفيديو الذي أرسلته كما هو -->
+            <div style="position:relative; width:100%; height:0px; padding-bottom:177.778%">
+                <iframe allow="fullscreen;autoplay" allowfullscreen height="100%" 
+                        src="https://streamable.com/e/4pqje0?autoplay=1&nocontrols=1" 
+                        width="100%" 
+                        style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
